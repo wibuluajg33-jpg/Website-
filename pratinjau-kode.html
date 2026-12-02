@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><title>Pratinjau Kode</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f6f8;--pn:#fff;--fg:#14181f;--bd:#d5d9e0;--ac:#16a34a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141a;--pn:#171c24;--fg:#e8ecf2;--bd:#2b3340}}
+:root[data-theme="dark"]{--bg:#10141a;--pn:#171c24;--fg:#e8ecf2;--bd:#2b3340}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--pn);border-bottom:1px solid var(--bd)}
+h1{font-size:15px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+select,button{font:inherit;font-size:14px;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+#play{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700;padding:7px 16px}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+@media (min-width:800px){main{flex-direction:row}}
+.pane{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;border-bottom:1px solid var(--bd)}
+.lb{font-size:12px;padding:5px 10px;color:#8a93a3;background:var(--pn);display:flex;justify-content:space-between}
+textarea{flex:1;width:100%;border:0;outline:0;resize:none;padding:10px;background:var(--pn);color:var(--fg);font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;tab-size:2}
+iframe,#out{flex:1;width:100%;border:0;background:#fff;min-height:0}
+#out{display:none;margin:0;padding:10px;overflow:auto;background:#0b0f14;color:#d6e2f0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+body.full header,body.full .pane:first-child,body.full .pane:last-child .lb{display:none}
+#cls{display:none;position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9;background:#000b;color:#fff;border:1px solid #fff5;border-radius:20px;padding:8px 14px;font-size:13px}
+body.full #cls{display:block}
+@media (max-width:520px){h1{display:none}header{gap:5px;padding:8px 6px;flex-wrap:wrap;justify-content:flex-end}select,button{padding:7px 8px;font-size:13px}}
+#rp{display:none;position:fixed;inset:0;z-index:20;background:var(--bg);flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 8px)}
+.rh{display:flex;justify-content:space-between;align-items:center}
+#rq{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--pn);color:var(--fg)}
+#rt{display:flex;gap:6px}#rt button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#rl{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.ri{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.45}
+.ri code{display:block;color:var(--ac);font:600 13px ui-monospace,Menlo,monospace;margin-bottom:3px}
+.ri div{opacity:.85}
+#ew{flex:1;min-height:0;display:flex;background:var(--pn)}
+#ew textarea{min-width:0}
+#ln{margin:0;padding:10px 6px 10px 8px;min-width:30px;text-align:right;color:#8a93a3;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow:hidden;user-select:none;border-right:1px solid var(--bd)}
+#cb{display:none;background:var(--pn);border-bottom:1px solid var(--bd)}
+.cr{display:flex;gap:6px;padding:6px}
+#cq{flex:1;min-width:0;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--fg)}
+#cp{width:40px;height:34px;padding:0;border:1px solid var(--bd);border-radius:8px;background:none}
+#cs{display:flex;gap:6px;overflow-x:auto;padding:0 6px 6px;font-size:12px}
+.sw{flex:none;display:flex;align-items:center;gap:5px;padding:5px 8px;font-size:12px}
+.sw i{width:16px;height:16px;border-radius:50%;border:1px solid #8886}
+#cmx{display:none;gap:10px;padding:0 6px 8px;align-items:center;flex-wrap:wrap;font-size:12px}
+#cmx label{display:flex;align-items:center;gap:4px}
+#cmx input{width:90px}
+#rdp{display:none;position:fixed;inset:0;z-index:21;background:var(--bg);flex-direction:column;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px calc(env(safe-area-inset-bottom,0px) + 8px)}
+#rdv{flex:1;overflow:auto}
+#rdv h4{margin:14px 0 4px;font-size:13px;color:#8a93a3}
+#rdv p{margin:0;font-size:14px;line-height:1.55}
+#rdt{display:block;color:var(--ac);font:700 16px ui-monospace,Menlo,monospace;word-break:break-all}
+#rdc{margin:0;padding:10px;background:var(--pn);border:1px solid var(--bd);border-radius:8px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow:auto}
+#rdf{display:none;width:100%;height:210px;border:1px solid var(--bd);border-radius:8px;background:#fff}
+#rdo{display:none;margin:0;padding:10px;background:#0b0f14;color:#d6e2f0;border-radius:8px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+@keyframes slin{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fup{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 #16a34a99}50%{box-shadow:0 0 0 9px #16a34a00}}
+@keyframes blk{50%{opacity:0}}
+#rdp.show{animation:slin .3s ease-out}
+#rdp.show #rdv>*{opacity:0;animation:fup .45s ease-out forwards}
+#rdp.show #rdv>:nth-child(1){animation-delay:.08s}#rdp.show #rdv>:nth-child(2){animation-delay:.16s}#rdp.show #rdv>:nth-child(3){animation-delay:.24s}#rdp.show #rdv>:nth-child(4){animation-delay:.32s}#rdp.show #rdv>:nth-child(5){animation-delay:.4s}#rdp.show #rdv>:nth-child(6){animation-delay:.48s}#rdp.show #rdv>:nth-child(7){animation-delay:.56s}#rdp.show #rdv>:nth-child(8){animation-delay:.64s}
+#rdp.show #rdi{animation:pls 1.6s ease-in-out 3 1s}
+#rdc.typing::after{content:'▌';color:var(--ac);animation:blk .8s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){#rdp.show,#rdp.show #rdv>*,#rdp.show #rdi{animation:none;opacity:1}}
+</style></head><body>
+<header>
+<h1>Pratinjau Kode</h1>
+<select id="lang"><option value="auto">Otomatis</option><option value="html">HTML/CSS/JS</option><option value="lua">Lua</option><option value="js">JavaScript</option></select>
+<button id="ref">📖 Kode</button>
+<button id="clr" title="Kosongkan">Hapus</button>
+<button id="small" title="Hasil kecil di bawah kode">▷ Kecil</button>
+<button id="play">▶ Play</button>
+</header>
+<main>
+<div class="pane"><div class="lb"><span>Tempel kode di sini · <span id="lc">1 baris</span> (tanpa batas)</span><span id="det"></span></div><div id="cb"><div class="cr"><input id="cq" placeholder="Cari warna: merah, blue, ff0000..."><input type="color" id="cp" value="#3b82f6" title="Pemilih warna"><button id="cm">Racik</button><button id="cxx">✕</button></div><div id="cs"></div><div id="cmx"><label>Corak<input type="range" id="ch" min="0" max="360" value="210"></label><label>Pekat<input type="range" id="csn" min="0" max="100" value="80"></label><label>Terang<input type="range" id="cl" min="0" max="100" value="50"></label><b id="chx">#3b82f6</b></div></div>
+<div id="ew"><pre id="ln">1</pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Tempel kode HTML, JavaScript, atau Lua lalu tekan ▶ Play"></textarea></div></div>
+<div class="pane"><div class="lb"><span>Hasil</span></div><iframe id="fr" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe><pre id="out"></pre></div>
+</main>
+<div id="rp"><div class="rh"><b>📖 Referensi kode (ketuk untuk menyisipkan)</b><button id="rx">✕</button></div><input id="rq" placeholder="Cari, mis. h2, tombol, loop, tabel..."><div id="rt"><button data-t="html">HTML</button><button data-t="css">CSS</button><button data-t="js">JS</button><button data-t="lua">Lua</button><button data-t="combo">Gabungan</button></div><div id="rl"></div></div>
+<div id="rdp"><div class="rh"><button id="rdb">← Kembali</button><button id="rdi" style="background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700">+ Sisipkan ke editor</button></div><div id="rdv"><code id="rdt"></code><h4>Kegunaan</h4><p id="rdu"></p><h4>Cara memakai</h4><p id="rdh"></p><h4>Contoh kode</h4><pre id="rdc"></pre><h4>Hasil contoh</h4><iframe id="rdf" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-modals"></iframe><pre id="rdo"></pre></div></div>
+<button id="cls">✕ Kembali ke kode</button>
+<script src="https://cdn.jsdelivr.net/npm/fengari-web@0.1.4/dist/fengari-web.js"></script>
+<script>
+const $=i=>document.getElementById(i),code=$('code'),fr=$('fr'),out=$('out'),det=$('det');
+const SAMPLE='<!DOCTYPE html>\n<html>\n<body style="font-family:sans-serif;text-align:center;padding:40px">\n<h1>Halo Indonesia 🇮🇩</h1>\n<button onclick="this.textContent=\'Diklik!\'">Klik saya</button>\n</body>\n</html>';
+try{code.value=localStorage.getItem('pk_code')||SAMPLE}catch(e){code.value=SAMPLE}
+function detect(s){const t=s.trim();if(/<\s*(!doctype|html|head|body|div|style|script|canvas|svg|p|h1|button|span|a|img|ul|table)\b/i.test(t))return'html';
+if(/\b(local\s+\w+|function\s*\w*\s*\(.*\)\s*$|end\s*$|then\b|print\s*\(|~=|\.\.|elseif)/m.test(t)&&!/[;{}]\s*$|=>|\bconst\b|\blet\b|\bvar\b|console\./m.test(t))return'lua';return'js'}
+function showFrame(h){out.style.display='none';fr.style.display='block';fr.srcdoc=h}
+function showOut(t){fr.style.display='none';out.style.display='block';out.textContent=t}
+function run(full){document.body.classList.toggle('full',!!full);const src=code.value;try{localStorage.setItem('pk_code',src)}catch(e){}
+let l=$('lang').value;if(l==='auto')l=detect(src);det.textContent='Terdeteksi: '+({html:'HTML',lua:'Lua',js:'JavaScript'}[l]);
+if(l==='html')return showFrame(src+'<base target="_blank">');
+if(l==='js'){const safe=src.replace(/<\/script/gi,'<\\/script');return showFrame('<body style="margin:0;background:#0b0f14;color:#d6e2f0"><pre id="o" style="margin:0;padding:10px;font:13px/1.5 monospace;white-space:pre-wrap"></pre><script>const o=document.getElementById("o");console.log=(...a)=>{o.textContent+=a.map(x=>typeof x==="object"?JSON.stringify(x):x).join(" ")+"\\n"};window.onerror=m=>{o.textContent+="Error: "+m+"\\n"};<\/script><script>'+safe+'<\/script></body>')}
+let log='';const old=console.log;console.log=(...a)=>{log+=a.join(' ')+'\n'};
+try{if(!window.fengari)throw new Error('Mesin Lua gagal dimuat (cek koneksi internet).');fengari.load(src)();showOut(log||'(selesai, tidak ada keluaran dari print)')}
+catch(e){showOut(log+'\nError: '+(e&&e.message?e.message:e))}finally{console.log=old}}
+$('play').onclick=()=>run(true);$('small').onclick=()=>run(false);$('cls').onclick=()=>document.body.classList.remove('full');addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('full')});const REF={
+html:[
+['<body style="background:#0f172a;color:#fff">',`<body style="background:#0f172a;color:#fff">\n  <h1>Halo</h1>\n</body>`,'Kode untuk mengganti warna latar belakang halaman. background = warna latar, color = warna teks. Ganti #0f172a dengan warna yang kamu mau (nama warna seperti red juga bisa).'],
+['background:linear-gradient(135deg,#6366f1,#ec4899)',`<body style="margin:0;min-height:100vh;background:linear-gradient(135deg,#6366f1,#ec4899)">\n  <h1 style="color:#fff;text-align:center">Halo</h1>\n</body>`,'Kode latar belakang gradasi: warna berpindah halus dari satu warna ke warna lain. 135deg = arah gradasi. min-height:100vh membuat latar memenuhi layar.'],
+['background:url(...) center/cover',`<body style="margin:0;min-height:100vh;background:url(URL_GAMBAR) center/cover no-repeat">\n  <h1 style="color:#fff;text-align:center">Halo</h1>\n</body>`,'Kode untuk memakai gambar sebagai latar belakang. cover = gambar menutupi seluruh layar, center = posisi tengah, no-repeat = tidak diulang. Ganti URL_GAMBAR dengan alamat gambarmu.'],
+['<!DOCTYPE html>','<!DOCTYPE html>\n<html>\n<head>\n  <title>Judul</title>\n</head>\n<body>\n  \n</body>\n</html>','Kerangka dasar halaman HTML lengkap. Isi tampilan ditaruh di dalam body.'],
+['<h1>','<h1>Judul</h1>','Judul utama halaman, paling besar. Pakai satu saja per halaman.'],
+['<h1 style="text-align:center">','<h1 style="text-align:center">Judul</h1>','Kode untuk membuat judul/teks di tengah (rata tengah kanan-kiri). Bisa dipakai di h1, h2, p, dan lainnya.'],
+['display:flex; justify-content:center; align-items:center','<body style="display:flex;justify-content:center;align-items:center;height:100vh;margin:0">\n  <h1>Judul</h1>\n</body>','Kode untuk membuat isi/judul tepat di tengah layar, baik kanan-kiri maupun atas-bawah.'],
+['<h1 style="text-align:left">','<h1 style="text-align:left">Judul</h1>','Kode untuk membuat judul/teks rata kiri (bawaan HTML).'],
+['<h1 style="text-align:right">','<h1 style="text-align:right">Judul</h1>','Kode untuk membuat judul/teks rata kanan.'],
+['<center>','<center><h1>Judul</h1></center>','Kode cara lama untuk membuat judul di tengah. Sudah usang, lebih baik pakai text-align:center.'],
+['<h2>','<h2>Sub judul</h2>','Judul bagian / sub-judul, ukurannya di bawah h1. Dipakai untuk membagi isi halaman jadi beberapa bagian. (h3 sampai h6 makin kecil)'],
+['<h3>','<h3>Judul kecil</h3>','Judul tingkat 3, lebih kecil dari h2. Untuk bagian di dalam bagian h2.'],
+['<p>','<p>Teks paragraf</p>','Paragraf teks biasa.'],
+['<a>','<a href="https://example.com">Klik di sini</a>','Tautan (link) ke halaman lain. href = alamat tujuan.'],
+['<img>','<img src="URL_GAMBAR" width="200">','Menampilkan gambar. src = alamat gambar.'],
+['<button>','<button onclick="alert(1)">Tombol</button>','Tombol yang bisa diklik. onclick = aksi saat diklik.'],
+['<div>','<div>isi</div>','Kotak/wadah umum untuk mengelompokkan elemen (turun ke baris baru).'],
+['<span>','<span>teks</span>','Wadah kecil di dalam baris teks, untuk mewarnai atau menandai sebagian teks.'],
+['<ul> <li>','<ul>\n  <li>Satu</li>\n  <li>Dua</li>\n</ul>','Daftar berpoin. li = satu item. Pakai <ol> untuk daftar bernomor.'],
+['<table>','<table border="1">\n  <tr><th>Nama</th><th>Umur</th></tr>\n  <tr><td>Budi</td><td>20</td></tr>\n</table>','Tabel. tr = baris, th = judul kolom, td = isi sel.'],
+['<input>','<input type="text" placeholder="Ketik...">','Kolom isian (teks, angka, checkbox, dll lewat atribut type).'],
+['<br> <hr>','<br>','br = pindah baris. hr = garis pemisah horizontal.'],
+['<b> <i>','<b>tebal</b> <i>miring</i>','b/strong = teks tebal, i/em = teks miring.'],
+['<header> <nav> <footer>','<header>Kepala</header>','Pembagian struktur halaman: header = bagian atas, nav = menu, footer = bagian bawah.'],
+['<canvas>','<canvas id="c" width="300" height="200"></canvas>','Kanvas untuk menggambar dan membuat game dengan JavaScript.'],
+['<video>','<video src="URL_VIDEO" controls width="300"></video>','Memutar video. controls = tampilkan tombol putar.'],
+['<style>','<style>\n  body{background:#eee;}\n</style>','Tempat menulis CSS (warna, ukuran, tata letak) di dalam halaman.'],
+['<script>','<script>\n  console.log("halo");\n<\/script>','Tempat menulis JavaScript (logika dan interaksi) di dalam halaman.']
+],
+css:[
+['background:linear-gradient(135deg,#6366f1,#ec4899)','background:linear-gradient(135deg,#6366f1,#ec4899);','Latar gradasi dua warna. Angka derajat mengatur arah, dan warna bisa ditambah lebih dari dua.'],
+['background:url(URL_GAMBAR) center/cover','background:url(URL_GAMBAR) center/cover no-repeat;','Memakai gambar sebagai latar. cover = menutupi seluruh elemen, no-repeat = tidak diulang.'],
+['body { latar gradasi bergerak }',`body{\n  background:linear-gradient(270deg,#ff6ec4,#7873f5,#4ade80);\n  background-size:600% 600%;\n  animation:gerak 8s ease infinite;\n}\n@keyframes gerak{\n  0%{background-position:0% 50%}\n  50%{background-position:100% 50%}\n  100%{background-position:0% 50%}\n}`,'Latar belakang gradasi yang bergeser terus-menerus. Kombinasi background, background-size besar, dan animation dengan @keyframes.'],
+['transform:perspective(500px) rotateY(30deg)','transform:perspective(500px) rotateY(30deg);','Efek 3D sederhana: elemen tampak miring ke belakang. perspective = kedalaman, rotateY = putar kiri-kanan, rotateX = putar atas-bawah.'],
+['text-align:center','text-align:center;','Kode CSS untuk rata teks: left (kiri), center (tengah), right (kanan). Dipakai untuk membuat judul di tengah.'],
+['text-align:left','text-align:left;','Kode CSS untuk teks rata kiri.'],
+['text-align:right','text-align:right;','Kode CSS untuk teks rata kanan.'],
+['position:absolute; top:0; left:0','position:absolute;\ntop:0;\nleft:0;','Menempelkan elemen di pojok kiri atas layar.'],
+['position:absolute; top:0; right:0','position:absolute;\ntop:0;\nright:0;','Menempelkan elemen di pojok kanan atas layar.'],
+['position:absolute; bottom:0; left:0','position:absolute;\nbottom:0;\nleft:0;','Menempelkan elemen di pojok kiri bawah layar.'],
+['position:absolute; bottom:0; right:0','position:absolute;\nbottom:0;\nright:0;','Menempelkan elemen di pojok kanan bawah layar.'],
+['justify-content:flex-start / center / flex-end','display:flex;\njustify-content:flex-end;','Di dalam flex, atur posisi kiri-kanan: flex-start = kiri, center = tengah, flex-end = kanan.'],
+['align-items:flex-start / center / flex-end','display:flex;\nheight:100vh;\nalign-items:flex-end;','Di dalam flex, atur posisi atas-bawah: flex-start = atas, center = tengah, flex-end = bawah. Butuh tinggi, mis. height:100vh.'],
+['color','color:red;','Warna teks.'],
+['background','background:#222;','Warna atau gambar latar belakang.'],
+['font-size','font-size:24px;','Ukuran huruf.'],
+['margin / padding','margin:10px;\npadding:10px;','margin = jarak di luar elemen, padding = jarak di dalam elemen.'],
+['border-radius','border-radius:12px;','Membuat sudut membulat.'],
+['display:flex','display:flex;\njustify-content:center;\nalign-items:center;','Mengatur tata letak berdampingan dan merapikan posisi (rata tengah, dll).'],
+['position','position:absolute;\ntop:0;\nleft:0;','Menentukan posisi elemen secara bebas di layar.'],
+['@media','@media (max-width:600px){\n  body{font-size:14px;}\n}','Aturan khusus layar tertentu, mis. tampilan HP.'],
+['animation','animation:putar 2s infinite;','Menjalankan animasi yang didefinisikan lewat @keyframes.']
+],
+js:[
+['console.log','console.log("halo");','Menampilkan tulisan/nilai ke hasil, untuk mengecek program.'],
+['let / const','let nama = "Budi";\nconst PI = 3.14;','Membuat variabel. let bisa diubah, const tetap.'],
+['function','function sapa(nama){\n  return "Halo " + nama;\n}','Membuat fungsi: blok kode yang bisa dipanggil berulang.'],
+['if','if (x > 5) {\n  \n} else {\n  \n}','Percabangan: jalankan kode hanya jika syarat terpenuhi.'],
+['for','for (let i = 0; i < 5; i++) {\n  console.log(i);\n}','Perulangan: ulangi kode beberapa kali.'],
+['array','const buah = ["apel", "jeruk"];\nbuah.push("mangga");','Daftar nilai. push menambah item di akhir.'],
+['forEach','buah.forEach(b => console.log(b));','Mengulang setiap item array.'],
+['querySelector','document.querySelector("#id")','Mengambil elemen halaman (HTML) lewat selektor.'],
+['addEventListener','tombol.addEventListener("click", () => {\n  \n});','Menjalankan kode saat sesuatu terjadi (klik, sentuh, tombol keyboard).'],
+['setTimeout / setInterval','setTimeout(() => {\n  \n}, 1000);','Menjalankan kode setelah jeda (ms). setInterval = berulang tiap jeda.'],
+['Math.random','Math.floor(Math.random() * 10)','Angka acak. Dengan floor jadi bilangan bulat 0-9.']
+],
+lua:[
+['print','print("Halo")','Menampilkan teks/nilai ke hasil.'],
+['local','local nama = "Budi"','Membuat variabel lokal (disarankan selalu pakai local).'],
+['if','if x > 5 then\n  print("besar")\nelse\n  print("kecil")\nend','Percabangan. Selalu diakhiri end.'],
+['for (angka)','for i = 1, 5 do\n  print(i)\nend','Perulangan dari 1 sampai 5.'],
+['for pairs / ipairs','for i, v in ipairs(daftar) do\n  print(i, v)\nend','Mengulang isi tabel. ipairs = urut angka, pairs = semua kunci.'],
+['while','while x < 10 do\n  x = x + 1\nend','Ulangi selama syarat benar.'],
+['repeat','repeat\n  x = x + 1\nuntil x >= 10','Ulangi sampai syarat tercapai (dicek di akhir).'],
+['function','function sapa(nama)\n  return "Halo " .. nama\nend','Membuat fungsi. .. dipakai untuk menyambung teks.'],
+['table','local buah = {"apel", "jeruk"}\ntable.insert(buah, "mangga")\nprint(#buah)','Tabel = daftar/dictionary di Lua. # = jumlah item, index mulai dari 1.'],
+['string.format','string.format("Umur %d tahun", 20)','Menyusun teks dengan nilai di dalamnya (%d angka, %s teks).'],
+['math.random','math.random(1, 10)','Angka acak antara 1 dan 10.'],
+['tonumber / tostring','tonumber("42")','Mengubah teks jadi angka (tonumber) atau sebaliknya (tostring).'],
+['-- komentar','-- ini komentar','Catatan di kode yang tidak dijalankan.']
+],
+combo:[
+['Joystick analog (HTML + CSS + JS)',`<style>\n  body{margin:0;background:#111;color:#fff;font-family:sans-serif;touch-action:none}\n  #joy{position:fixed;left:30px;bottom:30px;width:120px;height:120px;border-radius:50%;background:#fff3}\n  #st{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffc}\n</style>\n<p id="info">x:0 y:0</p>\n<div id="joy"><div id="st"></div></div>\n<script>\nlet jx=0,jy=0,aktif=false;\nfunction gerak(e){\n  const r=joy.getBoundingClientRect();\n  let dx=e.clientX-r.left-60,dy=e.clientY-r.top-60;\n  const l=Math.hypot(dx,dy),m=Math.min(l,50);\n  if(l){dx*=m/l;dy*=m/l}\n  st.style.transform='translate('+dx+'px,'+dy+'px)';\n  jx=dx/50;jy=dy/50;\n  info.textContent='x:'+jx.toFixed(2)+' y:'+jy.toFixed(2);\n}\njoy.onpointerdown=e=>{aktif=true;joy.setPointerCapture(e.pointerId);gerak(e)};\njoy.onpointermove=e=>{if(aktif)gerak(e)};\njoy.onpointerup=joy.onpointercancel=()=>{aktif=false;jx=jy=0;st.style.transform='';info.textContent='x:0 y:0'};\n<\/script>`,'Cara membuat analog (joystick) di layar sentuh. Lingkaran besar (joy) adalah pangkalnya, lingkaran kecil (st) adalah tuasnya. Nilai jx dan jy berkisar -1 sampai 1 dan bisa dipakai untuk menggerakkan apa saja. Geser tuas dengan jari untuk mencobanya.'],
+['Karakter dikendalikan analog',`<style>\n  body{margin:0;height:100vh;background:#7dd3fc;overflow:hidden;touch-action:none}\n  #joy{position:fixed;left:30px;bottom:30px;width:120px;height:120px;border-radius:50%;background:#0003}\n  #st{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffd}\n  #orang{position:fixed;font-size:40px}\n</style>\n<div id="orang">🧑</div>\n<div id="joy"><div id="st"></div></div>\n<script>\nlet jx=0,jy=0,aktif=false,x=innerWidth/2,y=innerHeight/2;\nfunction gerak(e){\n  const r=joy.getBoundingClientRect();\n  let dx=e.clientX-r.left-60,dy=e.clientY-r.top-60;\n  const l=Math.hypot(dx,dy),m=Math.min(l,50);\n  if(l){dx*=m/l;dy*=m/l}\n  st.style.transform='translate('+dx+'px,'+dy+'px)';\n  jx=dx/50;jy=dy/50;\n}\njoy.onpointerdown=e=>{aktif=true;joy.setPointerCapture(e.pointerId);gerak(e)};\njoy.onpointermove=e=>{if(aktif)gerak(e)};\njoy.onpointerup=joy.onpointercancel=()=>{aktif=false;jx=jy=0;st.style.transform=''};\n(function loop(){\n  x+=jx*4;y+=jy*4;\n  x=Math.max(20,Math.min(innerWidth-20,x));\n  y=Math.max(20,Math.min(innerHeight-60,y));\n  orang.style.left=x-20+'px';\n  orang.style.top=y-20+'px';\n  requestAnimationFrame(loop);\n})();\n<\/script>`,'Karakter yang bergerak mengikuti joystick. Setiap frame, posisi karakter (x, y) ditambah nilai joystick (jx, jy) dikali kecepatan 4. Ubah angka 4 untuk mengatur kecepatan, dan ganti emoji dengan karaktermu.'],
+['Tampilan 3D CSS (kubus berputar)',`<style>\n  body{margin:0;height:100vh;display:flex;justify-content:center;align-items:center;background:#111;perspective:600px}\n  .kubus{width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:putar 6s linear infinite}\n  .sisi{position:absolute;width:120px;height:120px;border:2px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff;font:bold 28px sans-serif;background:#2563ebaa}\n  .depan{transform:translateZ(60px)}\n  .belakang{transform:rotateY(180deg) translateZ(60px)}\n  .kanan{transform:rotateY(90deg) translateZ(60px)}\n  .kiri{transform:rotateY(-90deg) translateZ(60px)}\n  .atas{transform:rotateX(90deg) translateZ(60px)}\n  .bawah{transform:rotateX(-90deg) translateZ(60px)}\n  @keyframes putar{to{transform:rotateX(360deg) rotateY(360deg)}}\n</style>\n<div class="kubus">\n  <div class="sisi depan">1</div>\n  <div class="sisi belakang">2</div>\n  <div class="sisi kanan">3</div>\n  <div class="sisi kiri">4</div>\n  <div class="sisi atas">5</div>\n  <div class="sisi bawah">6</div>\n</div>`,'Membuat objek 3D hanya dengan HTML dan CSS. perspective memberi kedalaman, transform-style:preserve-3d menjaga sisi tetap 3D, dan tiap sisi diputar lalu didorong keluar dengan translateZ. Tanpa library tambahan.'],
+['Tampilan 3D Three.js (kubus)',`<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>\n<script>\nconst sc=new THREE.Scene();\nconst cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,0.1,100);\nconst r=new THREE.WebGLRenderer({antialias:true});\nr.setSize(innerWidth,innerHeight);\ndocument.body.style.margin=0;\ndocument.body.appendChild(r.domElement);\nconst kubus=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshNormalMaterial());\nsc.add(kubus);\ncam.position.z=2.5;\n(function a(){\n  requestAnimationFrame(a);\n  kubus.rotation.x+=0.01;\n  kubus.rotation.y+=0.015;\n  r.render(sc,cam);\n})();\n<\/script>`,'Tampilan 3D sungguhan dengan library Three.js. Scene = panggung, camera = sudut pandang, renderer = penggambar, Mesh = objek (bentuk + bahan). Perlu internet untuk memuat library-nya.'],
+['Karakter 3D dikendalikan analog',`<style>\n  body{margin:0;overflow:hidden;touch-action:none}\n  #joy{position:fixed;left:30px;bottom:30px;width:120px;height:120px;border-radius:50%;background:#0003;z-index:5}\n  #st{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffd}\n</style>\n<div id="joy"><div id="st"></div></div>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>\n<script>\nlet jx=0,jy=0,aktif=false;\nfunction gerak(e){\n  const r=joy.getBoundingClientRect();\n  let dx=e.clientX-r.left-60,dy=e.clientY-r.top-60;\n  const l=Math.hypot(dx,dy),m=Math.min(l,50);\n  if(l){dx*=m/l;dy*=m/l}\n  st.style.transform='translate('+dx+'px,'+dy+'px)';\n  jx=dx/50;jy=dy/50;\n}\njoy.onpointerdown=e=>{aktif=true;joy.setPointerCapture(e.pointerId);gerak(e)};\njoy.onpointermove=e=>{if(aktif)gerak(e)};\njoy.onpointerup=joy.onpointercancel=()=>{aktif=false;jx=jy=0;st.style.transform=''};\nconst sc=new THREE.Scene();\nsc.background=new THREE.Color(0x9fd3f0);\nconst cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,200);\nconst R=new THREE.WebGLRenderer({antialias:true});\nR.setSize(innerWidth,innerHeight);\ndocument.body.appendChild(R.domElement);\nsc.add(new THREE.HemisphereLight(0xffffff,0x446644,1));\nconst tanah=new THREE.Mesh(new THREE.PlaneGeometry(100,100),new THREE.MeshLambertMaterial({color:0x4f9a3c}));\ntanah.rotation.x=-Math.PI/2;sc.add(tanah);\nconst k=new THREE.Group();\nconst badan=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,1,12),new THREE.MeshLambertMaterial({color:0xc0392b}));\nbadan.position.y=0.5;\nconst kepala=new THREE.Mesh(new THREE.SphereGeometry(0.28,12,10),new THREE.MeshLambertMaterial({color:0xe0b090}));\nkepala.position.y=1.3;\nk.add(badan,kepala);sc.add(k);\nfor(let i=0;i<30;i++){\n  const b=new THREE.Mesh(new THREE.BoxGeometry(1,2,1),new THREE.MeshLambertMaterial({color:0x8b5a2b}));\n  b.position.set((Math.random()-0.5)*60,1,(Math.random()-0.5)*60);\n  sc.add(b);\n}\n(function a(){\n  requestAnimationFrame(a);\n  k.position.x+=jx*0.15;\n  k.position.z+=jy*0.15;\n  if(jx||jy)k.rotation.y=Math.atan2(jx,jy);\n  cam.position.set(k.position.x,6,k.position.z+8);\n  cam.lookAt(k.position.x,1,k.position.z);\n  R.render(sc,cam);\n})();\n<\/script>`,'Gabungan joystick dan 3D: karakter 3D (badan + kepala) berjalan di tanah hijau mengikuti analog, dengan kamera mengikuti dari belakang. Kotak cokelat adalah rintangan sebagai penanda posisi. Dasar untuk membuat game 3D sendiri. Perlu internet.'],['<a> + <button> (tombol link)',`<a href="https://example.com" target="_blank">\n  <button>Buka Link</button>\n</a>`,'Gabungan tag a (link) dan button (tombol). Saat tombol ditekan, link di href terbuka. target="_blank" artinya dibuka di tab baru. Ganti https://example.com dengan link tujuanmu.'],
+['<a> + CSS (tombol link cantik)',`<a href="https://example.com" target="_blank" style="display:inline-block;padding:12px 24px;background:#16a34a;color:#fff;border-radius:10px;text-decoration:none;font-weight:bold">Buka Link</a>`,'Gabungan tag a dan CSS di atribut style, sehingga link tampil seperti tombol hijau yang membulat. Tidak butuh tag button.'],
+['<button> + window.open (buka link dari JS)',`<button onclick="window.open('https://example.com','_blank')">Buka Link</button>`,'Gabungan button dan JavaScript. onclick menjalankan window.open saat ditekan, untuk membuka link di tab baru. Cocok bila ingin ada logika tambahan sebelum pindah halaman.'],
+['<button> + alert (muncul pesan)',`<button onclick="alert('Halo!')">Tekan saya</button>`,'Gabungan button dan alert. Saat ditekan, muncul kotak pesan berisi teks di dalam kurung.'],
+['<button> + ubah teks',`<h2 id="teks">Halo</h2>\n<button onclick="document.getElementById('teks').textContent='Teks berubah!'">Ubah teks</button>`,'Gabungan h2 (judul), button, dan JavaScript. id pada judul dipakai untuk menemukannya, lalu textContent mengganti isinya saat tombol ditekan.'],
+['<button> + ubah warna',`<div id="kotak" style="width:100px;height:100px;background:tomato"></div>\n<button onclick="kotak.style.background='royalblue'">Ganti warna</button>`,'Gabungan div (kotak), CSS, dan button. Saat tombol ditekan, warna latar kotak berganti. Ubah nama warnanya sesuai selera.'],
+['<button> + hitung (counter)',`<h1 id="n">0</h1>\n<button onclick="n.textContent=+n.textContent+1">+1</button>`,'Gabungan h1 dan button. Setiap tombol ditekan, angka bertambah 1. Dasar untuk skor game atau penghitung.'],
+['<input> + <button> (sapa nama)',`<input id="nama" placeholder="Nama kamu">\n<button onclick="hasil.textContent='Halo, '+nama.value">Sapa</button>\n<p id="hasil"></p>`,'Gabungan kolom isian, tombol, dan paragraf. Teks yang diketik diambil lewat nama.value lalu ditampilkan di paragraf hasil saat tombol ditekan.'],
+['<button> + hidden (tampil / sembunyi)',`<button onclick="kotak2.hidden=!kotak2.hidden">Tampil / sembunyi</button>\n<p id="kotak2">Teks ini bisa disembunyikan</p>`,'Gabungan button dan atribut hidden. Setiap ditekan, paragraf bergantian muncul dan hilang.'],
+['<h1> + <button> di tengah',`<div style="text-align:center;margin-top:40px">\n  <h1>Judul</h1>\n  <button>Tombol</button>\n</div>`,'Gabungan div, text-align:center, h1, dan button. Judul dan tombol sama-sama berada di tengah halaman.'],
+['<nav> + <a> (menu link)',`<nav style="display:flex;gap:16px;justify-content:center">\n  <a href="#satu">Beranda</a>\n  <a href="#dua">Tentang</a>\n  <a href="#tiga">Kontak</a>\n</nav>`,'Gabungan nav, beberapa link a, dan CSS flex. Menghasilkan menu berjajar ke samping di tengah. Ganti href dengan link tujuan.'],
+['<a> + <img> (gambar bisa diklik)',`<a href="https://example.com" target="_blank">\n  <img src="URL_GAMBAR" width="200">\n</a>`,'Gabungan a dan img. Gambar menjadi tombol link: kalau diklik, membuka link di href. Ganti URL_GAMBAR dengan alamat gambarmu.'],
+['<style> + <button> (efek hover)',`<style>\n  .tombol{padding:12px 24px;background:#2563eb;color:#fff;border:0;border-radius:10px}\n  .tombol:hover{background:#1d4ed8}\n</style>\n<button class="tombol">Tombol</button>`,'Gabungan style (CSS) dan button. class dipakai agar tombol mengikuti aturan CSS. :hover membuat warna berubah saat disentuh atau di-hover kursor.']
+]};
+const rp=$('rp'),rl=$('rl'),rq=$('rq'),rt=$('rt');let rtab='html';
+function rshow(){rl.innerHTML='';const q=rq.value.toLowerCase();REF[rtab].filter(r=>!q||(r[0]+' '+r[2]).toLowerCase().includes(q)).forEach(r=>{const d=document.createElement('div');d.className='ri';const c=document.createElement('code');c.textContent=r[0];const p=document.createElement('div');p.textContent=r[2];d.append(c,p);d.onclick=()=>rdetail(r);rl.append(d)});[...rt.children].forEach(b=>b.classList.toggle('on',b.dataset.t===rtab))}
+const HOW={html:'Tulis kode ini di dalam bagian body (tampilan halaman). Ganti teks contoh sesuai kebutuhanmu, lalu tekan ▶ Play.',css:'Taruh di dalam tag style, di dalam selector (misalnya body { ... }), atau langsung di atribut style="..." pada tag HTML. Tiap aturan diakhiri titik koma.',js:'Taruh di dalam tag script pada halaman HTML, atau pilih mode JavaScript lalu tekan ▶ Play. Hasil console.log tampil di panel hasil.',lua:'Pilih mode Lua (atau biarkan Otomatis), lalu tekan ▶ Play. Hasil print() tampil di panel hasil.',combo:'Ini gabungan beberapa kode (misalnya a + button + CSS, atau button + JavaScript) yang sudah siap pakai. Tempel di bagian tampilan halaman, ganti link (https://example.com) dan teksnya sesuai kebutuhanmu, lalu tekan ▶ Play. Tombolnya bisa kamu tekan langsung di hasil.'};
+const rdf=$('rdf'),rdo=$('rdo'),rdp=$('rdp');let rcur=null;
+function rprev(s){rdf.style.display='none';rdo.style.display='none';
+if(rtab==='html'||rtab==='combo'){rdf.srcdoc=s+'<base target="_blank">';rdf.style.display='block'}
+else if(rtab==='css'){const t=/position|animation/.test(s)?'#t':'#b',css=s.includes('{')?s:t+'{'+s+'}';rdf.srcdoc='<body style="margin:0;font-family:sans-serif"><div id="b" style="position:relative;height:150px;border:1px dashed #888;padding:8px"><h2 id="t" style="margin:0 0 6px">Judul contoh</h2><p style="margin:0">Teks contoh</p></div><style>#t{display:inline-block}@keyframes putar{to{transform:rotate(360deg)}}'+css+'</style></body>';rdf.style.display='block'}
+else if(rtab==='js'){rdf.srcdoc='<body style="margin:0;background:#0b0f14;color:#d6e2f0"><pre id="o" style="margin:0;padding:10px;font:13px/1.5 monospace;white-space:pre-wrap"></pre><script>const o=document.getElementById("o");console.log=(...a)=>{o.textContent+=a.join(" ")+String.fromCharCode(10)};window.onerror=m=>{o.textContent+="(contoh ini butuh kode lain di atasnya: "+m+")"};<\/script><script>'+s.replace(/<\/script/gi,'&lt;/script')+'<\/script></body>';rdf.style.display='block'}
+else{let log='';const ol=console.log;console.log=(...a)=>{log+=a.join(' ')+String.fromCharCode(10)};try{if(!window.fengari)throw new Error('mesin Lua belum termuat');fengari.load(s)()}catch(e){log+='(contoh ini butuh kode lain di atasnya: '+(e.message||e)+')'}finally{console.log=ol}rdo.textContent=log||'(tidak ada keluaran)';rdo.style.display='block'}
+}
+let rdT;
+function rdetail(r){rcur=r;const s=r[1],rdc=$('rdc');clearTimeout(rdT);clearInterval(rdT);$('rdt').textContent=r[0];$('rdu').textContent=r[2];$('rdh').textContent=HOW[rtab];rdf.style.display='none';rdo.style.display='none';rdf.srcdoc='';rdc.textContent='';rdc.classList.add('typing');
+rdp.classList.remove('show');rdp.style.display='flex';void rdp.offsetWidth;rdp.classList.add('show');
+const done=()=>{clearInterval(rdT);rdc.textContent=s;rdc.classList.remove('typing');rprev(s)};
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return done();
+let i=0;const st=Math.max(1,Math.ceil(s.length/70));rdT=setTimeout(()=>{rdT=setInterval(()=>{i+=st;if(i>=s.length)done();else rdc.textContent=s.slice(0,i)},22)},650)}
+$('rdb').onclick=()=>{clearTimeout(rdT);clearInterval(rdT);rdp.classList.remove('show');rdp.style.display='none';rdf.srcdoc=''};
+$('rdi').onclick=()=>{clearTimeout(rdT);clearInterval(rdT);code.setRangeText(rcur[1],code.selectionStart,code.selectionEnd,'end');rdp.style.display='none';rp.style.display='none';rdf.srcdoc='';code.focus()};
+let lastV=null;const ln=$('ln'),lc=$('lc');
+function upd(){const v=code.value;if(v===lastV)return;lastV=v;let n=1;for(let i=v.indexOf('\n');i>=0;i=v.indexOf('\n',i+1))n++;let s='';for(let i=1;i<=n;i++)s+=i+'\n';ln.textContent=s.slice(0,-1);lc.textContent=n.toLocaleString('id-ID')+' baris'}
+setInterval(upd,400);code.addEventListener('scroll',()=>{ln.scrollTop=code.scrollTop});
+const COL=[['merah','red','#ef4444'],['merah tua','darkred','#991b1b'],['oranye','orange','#f97316'],['kuning','yellow','#facc15'],['emas','gold','#fbbf24'],['hijau','green','#22c55e'],['hijau tua','darkgreen','#166534'],['hijau muda','lime','#84cc16'],['tosca','teal','#14b8a6'],['biru langit','skyblue','#38bdf8'],['biru','blue','#3b82f6'],['biru tua','navy','#1e3a8a'],['ungu','purple','#a855f7'],['nila','indigo','#4f46e5'],['pink','pink','#ec4899'],['merah muda','hotpink','#f472b6'],['cokelat','brown','#92400e'],['krem','beige','#f5e6c8'],['perak','silver','#cbd5e1'],['abu-abu','gray','#6b7280'],['abu tua','darkgray','#374151'],['hitam','black','#000000'],['putih','white','#ffffff'],['transparan','transparent','transparent']];
+const cb=$('cb'),cq=$('cq'),cs=$('cs'),cmx=$('cmx');let cOff=false;
+function tokR(){const v=code.value,p=code.selectionStart;let i=p;while(i>0&&!/[\s,(:'"]/.test(v[i-1]))i--;let j=p;while(j<v.length&&!/[\s,;)}'"\n]/.test(v[j]))j++;return[i,j,p]}
+function cctx(){const v=code.value,p=code.selectionStart,b=v.slice(0,p),l=b.slice(b.lastIndexOf('\n')+1);const m=/(?:^|[\s,])([\w-]+)\s*:\s*[^:]*$/.exec(l.split(/[;{}"']/).pop());if(m&&/^(background|border|outline|fill|stroke|box-shadow|text-shadow)(-(top|right|bottom|left))?$|(^|-)color$/i.test(m[1]))return true;return /(?:\.style\.(?:\w*[cC]olor|background|fill|stroke)|\b(?:fill|stroke|fillStyle|strokeStyle|bgcolor|color))\s*=\s*['"][^'"]*$/.test(l)}
+function cdraw(){const r=tokR(),t=code.value.slice(r[0],r[1]);let q=(cq.value||(/^[a-z]+$/i.test(t)?t:'')).toLowerCase().replace('#','');let list=COL.filter(c=>!q||c[0].includes(q)||c[1].includes(q)||c[2].includes(q));if(!list.length&&!cq.value)list=COL.slice();if(/^([0-9a-f]{3}|[0-9a-f]{6})$/.test(q))list.unshift(['hex','#'+q,'#'+q]);cs.innerHTML='';list.forEach(c=>{const b=document.createElement('button');b.className='sw';b.title=c[0]+' / '+c[1];b.innerHTML='<i style="background:'+c[2]+'"></i><span>'+c[0]+'</span>';b.onclick=()=>capply(c[2]);cs.append(b)});if(!list.length)cs.textContent='Tidak ada nama yang cocok. Pakai pemilih warna atau Racik.'}
+function capply(h){const v=code.value,r=tokR();let i=r[0],j=r[1],pre='';const t=v.slice(i,j);const ok=/^(#[0-9a-f]*|[a-z]+)$/i.test(t)&&!/^(solid|dashed|dotted|double|none|inset|outset|groove|ridge|inherit)$/i.test(t);if(!ok){i=j=r[2];if(i>0&&!/[\s:'"(,]/.test(v[i-1]))pre=' '}code.setRangeText(pre+h,i,j,'end');code.dispatchEvent(new Event('input'))}
+function cupd(){if(!cctx()){cOff=false;cb.style.display='none';return}if(cOff)return;cb.style.display='block';cdraw()}
+['input','click','keyup','focus'].forEach(t=>code.addEventListener(t,()=>{upd();cupd()}));
+cq.oninput=cdraw;$('cp').oninput=e=>capply(e.target.value);
+$('cm').onclick=()=>{cmx.style.display=cmx.style.display==='flex'?'none':'flex'};
+$('cxx').onclick=()=>{cOff=true;cb.style.display='none'};
+cb.addEventListener('mousedown',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+const rc=()=>{const h=hsl2hex(+$('ch').value,+$('csn').value,+$('cl').value),b=$('chx');b.textContent=h;b.style.color=h;capply(h)};
+['ch','csn','cl'].forEach(i=>$(i).oninput=rc);
+upd();
+$('ref').onclick=()=>{const l=$('lang').value==='auto'?(code.value.trim()?detect(code.value):'html'):$('lang').value;rtab=l;rq.value='';rp.style.display='flex';rshow()};
+rt.onclick=e=>{if(e.target.dataset.t){rtab=e.target.dataset.t;rshow()}};rq.oninput=rshow;$('rx').onclick=()=>rp.style.display='none';
+$('clr').onclick=()=>{code.value='';showFrame('');det.textContent='';code.focus()};
+code.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const s=code.selectionStart;code.setRangeText('  ',s,code.selectionEnd,'end')}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run(true)}});
+run();
+</script></body></html>
